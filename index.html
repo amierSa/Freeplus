@@ -3,65 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مكتبتي | أفلام ومسلسلات</title>
+<title>FreePlus | أفلام ومسلسلات</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
-  body { background:#0f0f0f; color:#fff; }
-  header { padding:20px 5%; display:flex; justify-content:space-between; align-items:center; background:#141414; position:sticky; top:0; z-index:10; flex-wrap:wrap; gap:10px; }
-  header h1 { color:#e50914; font-size:24px; }
-  .filters { display:flex; gap:10px; flex-wrap:wrap; }
+
+  :root {
+    --bg: #0f0f0f;
+    --header-bg: #141414;
+    --card-bg: #1c1c1c;
+    --text: #ffffff;
+    --text-muted: #aaaaaa;
+    --gold: #d4af37;
+    --btn-bg: #2a2a2a;
+    --modal-bg: #181818;
+    --modal-overlay: rgba(0,0,0,.9);
+  }
+
+  body.light {
+    --bg: #ffffff;
+    --header-bg: #f5f5f5;
+    --card-bg: #f0f0f0;
+    --text: #111111;
+    --text-muted: #555555;
+    --gold: #b8860b;
+    --btn-bg: #e0e0e0;
+    --modal-bg: #ffffff;
+    --modal-overlay: rgba(0,0,0,.6);
+  }
+
+  body { background:var(--bg); color:var(--text); transition:background .3s, color .3s; }
+
+  header {
+    padding:20px 5%; display:flex; justify-content:space-between; align-items:center;
+    background:var(--header-bg); position:sticky; top:0; z-index:10; flex-wrap:wrap; gap:10px;
+  }
+  header h1 { color:var(--gold); font-size:24px; letter-spacing:1px; }
+
+  .filters { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
   .filters button, #search {
     padding:8px 16px; border-radius:20px; border:none; cursor:pointer;
-    background:#2a2a2a; color:#fff; font-size:14px;
+    background:var(--btn-bg); color:var(--text); font-size:14px;
   }
-  .filters button.active { background:#e50914; }
+  .filters button.active { background:var(--gold); color:#000; }
   #search { width:200px; }
+
+  .theme-toggle {
+    padding:8px 14px; border-radius:20px; border:2px solid var(--gold);
+    background:transparent; color:var(--gold); cursor:pointer; font-size:14px; font-weight:bold;
+  }
+
   .grid {
     display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr));
     gap:16px; padding:30px 5%;
   }
   .card {
-    background:#1c1c1c; border-radius:10px; overflow:hidden; cursor:pointer;
-    transition:transform .2s;
+    background:var(--card-bg); border-radius:10px; overflow:hidden; cursor:pointer;
+    transition:transform .2s; border:1px solid transparent;
   }
-  .card:hover { transform:scale(1.05); }
+  .card:hover { transform:scale(1.05); border-color:var(--gold); }
   .card img { width:100%; height:230px; object-fit:cover; display:block; }
   .card .info { padding:10px; }
-  .card h3 { font-size:14px; margin-bottom:4px; }
-  .card span { font-size:12px; color:#aaa; }
+  .card h3 { font-size:14px; margin-bottom:4px; color:var(--text); }
+  .card span { font-size:12px; color:var(--text-muted); }
+
   .modal {
-    display:none; position:fixed; inset:0; background:rgba(0,0,0,.9);
+    display:none; position:fixed; inset:0; background:var(--modal-overlay);
     align-items:center; justify-content:center; z-index:100; padding:20px;
   }
   .modal.show { display:flex; }
   .modal-content {
-    background:#181818; max-width:600px; width:100%; border-radius:10px;
+    background:var(--modal-bg); max-width:600px; width:100%; border-radius:10px;
     overflow:hidden; position:relative; max-height:90vh; overflow-y:auto;
+    border:1px solid var(--gold);
   }
   .modal-body { padding:20px; }
-  .modal-body h2 { margin-bottom:8px; color:#e50914; }
-  .modal-body p { color:#ccc; line-height:1.6; margin-top:10px; }
+  .modal-body h2 { margin-bottom:8px; color:var(--gold); }
+  .modal-body p { color:var(--text-muted); line-height:1.6; margin-top:10px; }
   .close-btn {
-    position:absolute; top:10px; left:10px; background:#e50914; color:#fff;
+    position:absolute; top:10px; left:10px; background:var(--gold); color:#000;
     border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:16px; z-index:2;
   }
   .ep-btn {
-    margin:4px; padding:8px 14px; background:#2a2a2a; color:#fff;
+    margin:4px; padding:8px 14px; background:var(--btn-bg); color:var(--text);
     border:none; border-radius:6px; cursor:pointer; font-size:13px;
   }
-  .ep-btn.active { background:#e50914; }
+  .ep-btn.active { background:var(--gold); color:#000; }
   #video-player iframe { width:100%; height:280px; border:none; border-radius:8px; display:block; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>مكتبتي 🎬</h1>
+  <h1>FreePlus 🎬</h1>
   <div class="filters">
     <input type="text" id="search" placeholder="ابحث...">
     <button class="active" data-filter="all">الكل</button>
     <button data-filter="movie">أفلام</button>
     <button data-filter="series">مسلسلات</button>
+    <button class="theme-toggle" id="themeToggle">☀️ فاتح</button>
   </div>
 </header>
 
@@ -137,9 +176,9 @@ function applyFilters() {
   render(list);
 }
 
-document.querySelectorAll('.filters button').forEach(btn => {
+document.querySelectorAll('.filters button[data-filter]').forEach(btn => {
   btn.onclick = () => {
-    document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.filters button[data-filter]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentFilter = btn.dataset.filter;
     applyFilters();
@@ -190,6 +229,28 @@ function closeModal() {
   document.getElementById('modal').classList.remove('show');
   document.getElementById('video-player').innerHTML = '';
 }
+
+// ===== زر تبديل الوضع (فاتح / داكن) =====
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('theme');
+
+function setTheme(mode) {
+  if (mode === 'light') {
+    document.body.classList.add('light');
+    themeToggle.innerText = '🌙 داكن';
+  } else {
+    document.body.classList.remove('light');
+    themeToggle.innerText = '☀️ فاتح';
+  }
+  localStorage.setItem('theme', mode);
+}
+
+themeToggle.onclick = () => {
+  const isLight = document.body.classList.contains('light');
+  setTheme(isLight ? 'dark' : 'light');
+};
+
+setTheme(savedTheme || 'dark');
 
 render(items);
 </script>
