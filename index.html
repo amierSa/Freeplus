@@ -184,4 +184,54 @@ function closeModal() {
   }
   wrapper.classList.remove('fullscreen-mode');
   document.body.classList.remove('no-scroll');
-  document.getElementById('fullscreenBtn
+  document.getElementById('fullscreenBtn').innerText = 'شاشة كاملة';
+  document.getElementById('modal').classList.remove('show');
+  document.getElementById('video-player').innerHTML = '';
+  document.getElementById('modal').classList.remove('show');
+  document.getElementById('video-player').innerHTML = '';
+}
+
+function goFullscreen() {
+  var wrapper = document.getElementById('video-wrapper');
+  var btn = document.getElementById('fullscreenBtn');
+  if (!document.fullscreenElement) {
+    if (wrapper.requestFullscreen) {
+      wrapper.requestFullscreen();
+    } else if (wrapper.webkitRequestFullscreen) {
+      wrapper.webkitRequestFullscreen();
+    } else if (wrapper.msRequestFullscreen) {
+      wrapper.msRequestFullscreen();
+    }
+    wrapper.classList.add('fullscreen-mode');
+    document.body.classList.add('no-scroll');
+    btn.innerText = 'إغلاق الشاشة الكاملة';
+  } else {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) {
+      document.msExitFullscreen();
+    }
+  }
+}
+
+document.addEventListener('fullscreenchange', function () {
+  var wrapper = document.getElementById('video-wrapper');
+  var btn = document.getElementById('fullscreenBtn');
+  if (!document.fullscreenElement) {
+    wrapper.classList.remove('fullscreen-mode');
+    document.body.classList.remove('no-scroll');
+    btn.innerText = 'شاشة كاملة';
+  }
+});
+
+document.getElementById('themeToggle').onclick = function () {
+  document.body.classList.toggle('light');
+  this.innerText = document.body.classList.contains('light') ? 'داكن' : 'فاتح';
+};
+
+render(items);
+</script>
+</body>
+</html>
