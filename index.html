@@ -36,6 +36,12 @@ header h1{color:var(--gold);font-size:24px;letter-spacing:1px}
 #video-player iframe{width:100%;height:280px;border:none;display:block}
 .block-drive-icon{position:absolute;top:0;right:0;width:70px;height:60px;z-index:6;cursor:default;background:transparent}
 #fullscreenBtn{position:absolute;bottom:10px;left:10px;z-index:7;background:var(--gold);color:#000;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:13px}
+#video-wrapper.fullscreen-mode{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;z-index:9999;background:#000;border-radius:0}
+#video-wrapper.fullscreen-mode #video-player{height:100%}
+#video-wrapper.fullscreen-mode #video-player iframe{height:100%}
+#video-wrapper.fullscreen-mode .block-drive-icon{width:90px;height:70px}
+#video-wrapper.fullscreen-mode #fullscreenBtn{bottom:20px;left:20px}
+body.no-scroll{overflow:hidden}
 </style>
 </head>
 <body>
@@ -66,113 +72,116 @@ header h1{color:var(--gold);font-size:24px;letter-spacing:1px}
 </div>
 </div>
 <script>
-const items=[
-{title:"Superman 2025",type:"movie",year:"2025",img:"https://placehold.co/300x450?text=Poster",desc:"يحاول كلارك كينت الموازنة بين عمله كصحفي وبطل خارق الى ان يظهر تهديد مالوف",video:"https://drive.google.com/file/d/1CaPISt8Thpofibjnjf2gcgP59FHcrZmQ/preview"},
-{title:"اسم المسلسل 1",type:"series",year:"2023",img:"https://placehold.co/300x450?text=Poster",desc:"وصف مختصر عن المسلسل هنا.",episodes:[
-{ep:"الحلقة 1",video:"https://drive.google.com/file/d/ID1/preview"},
-{ep:"الحلقة 2",video:"https://drive.google.com/file/d/ID2/preview"},
-{ep:"الحلقة 3",video:"https://drive.google.com/file/d/ID3/preview"}
-]}
+var items = [
+  {
+    title: "Superman 2025",
+    type: "movie",
+    year: "2025",
+    img: "https://placehold.co/300x450?text=Poster",
+    desc: "يحاول كلارك كينت الموازنة بين عمله كصحفي وبطل خارق الى ان يظهر تهديد مألوف",
+    video: "https://drive.google.com/file/d/1CaPISt8Thpofibjnjf2gcgP59FHcrZmQ/preview"
+  },
+  {
+    title: "اسم المسلسل 1",
+    type: "series",
+    year: "2023",
+    img: "https://placehold.co/300x450?text=Poster",
+    desc: "وصف مختصر عن المسلسل هنا.",
+    episodes: [
+      { ep: "الحلقة 1", video: "https://drive.google.com/file/d/ID1/preview" },
+      { ep: "الحلقة 2", video: "https://drive.google.com/file/d/ID2/preview" },
+      { ep: "الحلقة 3", video: "https://drive.google.com/file/d/ID3/preview" }
+    ]
+  }
 ];
 
-const grid=document.getElementById('grid');
-let currentFilter='all';
+var grid = document.getElementById('grid');
+var currentFilter = 'all';
 
-function render(list){
-grid.innerHTML='';
-list.forEach(function(item){
-const realIndex=items.indexOf(item);
-const card=document.createElement('div');
-card.className='card';
-card.innerHTML='<img src="'+item.img+'"><div class="info"><h3>'+item.title+'</h3><span>'+item.year+' - '+(item.type==='movie'?'فيلم':'مسلسل')+'</span></div>';
-card.onclick=function(){openModal(realIndex)};
-grid.appendChild(card);
+function render(list) {
+  grid.innerHTML = '';
+  list.forEach(function (item) {
+    var realIndex = items.indexOf(item);
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<img src="' + item.img + '">' +
+      '<div class="info">' +
+        '<h3>' + item.title + '</h3>' +
+        '<span>' + item.year + ' - ' + (item.type === 'movie' ? 'فيلم' : 'مسلسل') + '</span>' +
+      '</div>';
+    card.onclick = function () { openModal(realIndex); };
+    grid.appendChild(card);
+  });
+}
+
+function applyFilters() {
+  var search = document.getElementById('search').value.toLowerCase();
+  var list = items.filter(function (i) {
+    return currentFilter === 'all' || i.type === currentFilter;
+  });
+  list = list.filter(function (i) {
+    return i.title.toLowerCase().indexOf(search) !== -1;
+  });
+  render(list);
+}
+
+document.querySelectorAll('.filters button[data-filter]').forEach(function (btn) {
+  btn.onclick = function () {
+    document.querySelectorAll('.filters button[data-filter]').forEach(function (b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    applyFilters();
+  };
 });
+
+document.getElementById('search').addEventListener('input', applyFilters);
+
+function openModal(index) {
+  var item = items[index];
+  var playerDiv = document.getElementById('video-player');
+  document.getElementById('modal-title').innerText = item.title;
+  document.getElementById('modal-year').innerText =
+    item.year + ' - ' + (item.type === 'movie' ? 'فيلم' : 'مسلسل');
+  document.getElementById('modal-desc').innerText = item.desc;
+
+  if (item.type === 'movie' && item.video) {
+    playerDiv.innerHTML =
+      '<iframe src="' + item.video + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  } else if (item.type === 'series' && item.episodes) {
+    var epButtons = '';
+    item.episodes.forEach(function (e, i) {
+      epButtons +=
+        '<button class="ep-btn' + (i === 0 ? ' active' : '') +
+        '" onclick="playEpisode(' + index + ',' + i + ')">' + e.ep + '</button>';
+    });
+    playerDiv.innerHTML =
+      '<iframe src="' + item.episodes[0].video + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>' +
+      '<div style="padding:10px 20px 0;">' + epButtons + '</div>';
+  } else {
+    playerDiv.innerHTML = '';
+  }
+  document.getElementById('modal').classList.add('show');
 }
 
-function applyFilters(){
-const search=document.getElementById('search').value.toLowerCase();
-let list=items.filter(function(i){return currentFilter==='all'||i.type===currentFilter});
-list=list.filter(function(i){return i.title.toLowerCase().includes(search)});
-render(list);
+function playEpisode(itemIndex, epIndex) {
+  var item = items[itemIndex];
+  var ep = item.episodes[epIndex];
+  var playerDiv = document.getElementById('video-player');
+  var iframe = playerDiv.querySelector('iframe');
+  iframe.src = ep.video;
+  playerDiv.querySelectorAll('.ep-btn').forEach(function (btn, i) {
+    btn.classList.toggle('active', i === epIndex);
+  });
 }
 
-document.querySelectorAll('.filters button[data-filter]').forEach(function(btn){
-btn.onclick=function(){
-document.querySelectorAll('.filters button[data-filter]').forEach(function(b){b.classList.remove('active')});
-btn.classList.add('active');
-currentFilter=btn.dataset.filter;
-applyFilters();
-};
-});
-
-document.getElementById('search').addEventListener('input',applyFilters);
-
-function openModal(index){
-const item=items[index];
-const playerDiv=document.getElementById('video-player');
-document.getElementById('modal-title').innerText=item.title;
-document.getElementById('modal-year').innerText=item.year+' - '+(item.type==='movie'?'فيلم':'مسلسل');
-document.getElementById('modal-desc').innerText=item.desc;
-
-if(item.type==='movie'&&item.video){
-playerDiv.innerHTML='<iframe src="'+item.video+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-}else if(item.type==='series'&&item.episodes){
-let epButtons='';
-item.episodes.forEach(function(e,i){
-epButtons+='<button class="ep-btn'+(i===0?' active':'')+'" onclick="playEpisode('+index+','+i+')">'+e.ep+'</button>';
-});
-playerDiv.innerHTML='<iframe src="'+item.episodes[0].video+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><div style="padding:10px 20px 0;">'+epButtons+'</div>';
-}else{
-playerDiv.innerHTML='';
-}
-document.getElementById('modal').classList.add('show');
-}
-
-function playEpisode(itemIndex,epIndex){
-const item=items[itemIndex];
-const ep=item.episodes[epIndex];
-const playerDiv=document.getElementById('video-player');
-const iframe=playerDiv.querySelector('iframe');
-iframe.src=ep.video;
-playerDiv.querySelectorAll('.ep-btn').forEach(function(btn,i){
-btn.classList.toggle('active',i===epIndex);
-});
-}
-
-function closeModal(){
-document.getElementById('modal').classList.remove('show');
-document.getElementById('video-player').innerHTML='';
-}
-
-function goFullscreen(){
-const wrapper=document.getElementById('video-wrapper');
-if(wrapper.requestFullscreen){wrapper.requestFullscreen();}
-else if(wrapper.webkitRequestFullscreen){wrapper.webkitRequestFullscreen();}
-else if(wrapper.msRequestFullscreen){wrapper.msRequestFullscreen();}
-}
-
-const themeToggle=document.getElementById('themeToggle');
-function applyTheme(theme){
-if(theme==='light'){
-document.body.classList.add('light');
-themeToggle.innerText='داكن';
-}else{
-document.body.classList.remove('light');
-themeToggle.innerText='فاتح';
-}
-localStorage.setItem('freeplus-theme',theme);
-}
-
-const savedTheme=localStorage.getItem('freeplus-theme')||'dark';
-applyTheme(savedTheme);
-
-themeToggle.onclick=function(){
-const newTheme=document.body.classList.contains('light')?'dark':'light';
-applyTheme(newTheme);
-};
-
-render(items);
-</script>
-</body>
-</html>
+function closeModal() {
+  var wrapper = document.getElementById('video-wrapper');
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  }
+  wrapper.classList.remove('fullscreen-mode');
+  document.body.classList.remove('no-scroll');
+  document.getElementById('fullscreenBtn
