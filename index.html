@@ -3,258 +3,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FreePlus | أفلام ومسلسلات</title>
+<title>FreePlus</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
-
-  :root {
-    --bg: #0f0f0f;
-    --header-bg: #141414;
-    --card-bg: #1c1c1c;
-    --text: #ffffff;
-    --text-muted: #aaaaaa;
-    --gold: #d4af37;
-    --btn-bg: #2a2a2a;
-    --modal-bg: #181818;
-    --modal-overlay: rgba(0,0,0,.9);
-  }
-
-  body.light {
-    --bg: #ffffff;
-    --header-bg: #f5f5f5;
-    --card-bg: #f0f0f0;
-    --text: #111111;
-    --text-muted: #555555;
-    --gold: #b8860b;
-    --btn-bg: #e0e0e0;
-    --modal-bg: #ffffff;
-    --modal-overlay: rgba(0,0,0,.6);
-  }
-
-  body { background:var(--bg); color:var(--text); transition:background .3s, color .3s; }
-
-  header {
-    padding:20px 5%; display:flex; justify-content:space-between; align-items:center;
-    background:var(--header-bg); position:sticky; top:0; z-index:10; flex-wrap:wrap; gap:10px;
-  }
-  header h1 { color:var(--gold); font-size:24px; letter-spacing:1px; }
-
-  .filters { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .filters button, #search {
-    padding:8px 16px; border-radius:20px; border:none; cursor:pointer;
-    background:var(--btn-bg); color:var(--text); font-size:14px;
-  }
-  .filters button.active { background:var(--gold); color:#000; }
-  #search { width:200px; }
-
-  .theme-toggle {
-    padding:8px 14px; border-radius:20px; border:2px solid var(--gold);
-    background:transparent; color:var(--gold); cursor:pointer; font-size:14px; font-weight:bold;
-  }
-
-  .grid {
-    display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr));
-    gap:16px; padding:30px 5%;
-  }
-  .card {
-    background:var(--card-bg); border-radius:10px; overflow:hidden; cursor:pointer;
-    transition:transform .2s; border:1px solid transparent;
-  }
-  .card:hover { transform:scale(1.05); border-color:var(--gold); }
-  .card img { width:100%; height:230px; object-fit:cover; display:block; background:#333; }
-  .card .info { padding:10px; }
-  .card h3 { font-size:14px; margin-bottom:4px; color:var(--text); }
-  .card span { font-size:12px; color:var(--text-muted); }
-
-  .modal {
-    display:none; position:fixed; inset:0; background:var(--modal-overlay);
-    align-items:center; justify-content:center; z-index:100; padding:20px;
-  }
-  .modal.show { display:flex; }
-  .modal-content {
-    background:var(--modal-bg); max-width:600px; width:100%; border-radius:10px;
-    overflow:hidden; position:relative; max-height:90vh; overflow-y:auto;
-    border:1px solid var(--gold);
-  }
-  .modal-body { padding:20px; }
-  .modal-body h2 { margin-bottom:8px; color:var(--gold); }
-  .modal-body p { color:var(--text-muted); line-height:1.6; margin-top:10px; }
-  .close-btn {
-    position:absolute; top:10px; left:10px; background:var(--gold); color:#000;
-    border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:16px; z-index:20;
-  }
-  .ep-btn {
-    margin:4px; padding:8px 14px; background:var(--btn-bg); color:var(--text);
-    border:none; border-radius:6px; cursor:pointer; font-size:13px;
-  }
-  .ep-btn.active { background:var(--gold); color:#000; }
-
-  #video-wrapper { position:relative; background:#000; }
-  #video-player iframe { width:100%; height:280px; border:none; display:block; }
-
-  .block-drive-icon {
-    position:absolute;
-    top:0;
-    right:0;
-    width:70px;
-    height:60px;
-    z-index:6;
-    cursor:default;
-    background:transparent;
-  }
-
-  #fullscreenBtn {
-    position:absolute; bottom:10px; left:10px; z-index:7;
-    background:var(--gold); color:#000; border:none;
-    padding:8px 14px; border-radius:6px; cursor:pointer; font-weight:bold; font-size:13px;
-  }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{--bg:#0f0f0f;--header-bg:#141414;--card-bg:#1c1c1c;--text:#fff;--text-muted:#aaa;--gold:#d4af37;--btn-bg:#2a2a2a;--modal-bg:#181818;--modal-overlay:rgba(0,0,0,.9)}
+body.light{--bg:#fff;--header-bg:#f5f5f5;--card-bg:#f0f0f0;--text:#111;--text-muted:#555;--gold:#b8860b;--btn-bg:#e0e0e0;--modal-bg:#fff;--modal-overlay:rgba(0,0,0,.6)}
+body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
+header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;background:var(--header-bg);position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+header h1{color:var(--gold);font-size:24px;letter-spacing:1px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filters button,#search{padding:8px 16px;border-radius:20px;border:none;cursor:pointer;background:var(--btn-bg);color:var(--text);font-size:14px}
+.filters button.active{background:var(--gold);color:#000}
+#search{width:200px}
+.theme-toggle{padding:8px 14px;border-radius:20px;border:2px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;font-size:14px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:30px 5%}
+.card{background:var(--card-bg);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .2s;border:1px solid transparent}
+.card:hover{transform:scale(1.05);border-color:var(--gold)}
+.card img{width:100%;height:230px;object-fit:cover;display:block;background:#333}
+.card .info{padding:10px}
+.card h3{font-size:14px;margin-bottom:4px;color:var(--text)}
+.card span{font-size:12px;color:var(--text-muted)}
+.modal{display:none;position:fixed;inset:0;background:var(--modal-overlay);align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:var(--modal-bg);max-width:600px;width:100%;border-radius:10px;overflow:hidden;position:relative;max-height:90vh;overflow-y:auto;border:1px solid var(--gold)}
+.modal-body{padding:20px}
+.modal-body h2{margin-bottom:8px;color:var(--gold)}
+.modal-body p{color:var(--text-muted);line-height:1.6;margin-top:10px}
+.close-btn{position:absolute;top:10px;left:10px;background:var(--gold);color:#000;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;z-index:20}
+.ep-btn{margin:4px;padding:8px 14px;background:var(--btn-bg);color:var(--text);border:none;border-radius:6px;cursor:pointer;font-size:13px}
+.ep-btn.active{background:var(--gold);color:#000}
+#video-wrapper{position:relative;background:#000}
+#video-player iframe{width:100%;height:280px;border:none;display:block}
+.block-drive-icon{position:absolute;top:0;right:0;width:70px;height:60px;z-index:6;cursor:default;background:transparent}
+#fullscreenBtn{position:absolute;bottom:10px;left:10px;z-index:7;background:var(--gold);color:#000;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>FreePlus</h1>
-  <div class="filters">
-    <input type="text" id="search" placeholder="ابحث...">
-    <button class="active" data-filter="all">الكل</button>
-    <button data-filter="movie">أفلام</button>
-    <button data-filter="series">مسلسلات</button>
-    <button class="theme-toggle" id="themeToggle">فاتح</button>
-  </div>
-</header>
-
-<div class="grid" id="grid"></div>
-
-<div class="modal" id="modal">
-  <div class="modal-content">
-    <button class="close-btn" onclick="closeModal()">✕</button>
-    <div id="video-wrapper">
-      <div id="video-player"></div>
-      <div class="block-drive-icon"></div>
-      <button id="fullscreenBtn" onclick="goFullscreen()">شاشة كاملة</button>
-    </div>
-    <div class="modal-body">
-      <h2 id="modal-title"></h2>
-      <span id="modal-year"></span>
-      <p id="modal-desc"></p>
-    </div>
-  </div>
+<h1>FreePlus</h1>
+<div class="filters">
+<input type="text" id="search" placeholder="ابحث...">
+<button class="active" data-filter="all">الكل</button>
+<button data-filter="movie">أفلام</button>
+<button data-filter="series">مسلسلات</button>
+<button class="theme-toggle" id="themeToggle">فاتح</button>
 </div>
-
+</header>
+<div class="grid" id="grid"></div>
+<div class="modal" id="modal">
+<div class="modal-content">
+<button class="close-btn" onclick="closeModal()">✕</button>
+<div id="video-wrapper">
+<div id="video-player"></div>
+<div class="block-drive-icon"></div>
+<button id="fullscreenBtn" onclick="goFullscreen()">شاشة كاملة</button>
+</div>
+<div class="modal-body">
+<h2 id="modal-title"></h2>
+<span id="modal-year"></span>
+<p id="modal-desc"></p>
+</div>
+</div>
+</div>
 <script>
-const items = [
-  {
-    title: "Superman 2025",
-    type: "movie",
-    year: "2025",
-    img: "https://placehold.co/300x450?text=Poster",
-    desc: "يحاول كلارك كينت الموازنة بين عمله كصحفي وبطل خارق الى ان يظهر تهديد مالوف",
-    video: "https://drive.google.com/file/d/1CaPISt8Thpofibjnjf2gcgP59FHcrZmQ/preview"
-  },
-  {
-    title: "اسم المسلسل 1",
-    type: "series",
-    year: "2023",
-    img: "https://placehold.co/300x450?text=Poster",
-    desc: "وصف مختصر عن المسلسل هنا.",
-    episodes: [
-      { ep: "الحلقة 1", video: "https://drive.google.com/file/d/ID1/preview" },
-      { ep: "الحلقة 2", video: "https://drive.google.com/file/d/ID2/preview" },
-      { ep: "الحلقة 3", video: "https://drive.google.com/file/d/ID3/preview" }
-    ]
-  }
+const items=[
+{title:"Superman 2025",type:"movie",year:"2025",img:"https://placehold.co/300x450?text=Poster",desc:"يحاول كلارك كينت الموازنة بين عمله كصحفي وبطل خارق الى ان يظهر تهديد مالوف",video:"https://drive.google.com/file/d/1CaPISt8Thpofibjnjf2gcgP59FHcrZmQ/preview"},
+{title:"اسم المسلسل 1",type:"series",year:"2023",img:"https://placehold.co/300x450?text=Poster",desc:"وصف مختصر عن المسلسل هنا.",episodes:[
+{ep:"الحلقة 1",video:"https://drive.google.com/file/d/ID1/preview"},
+{ep:"الحلقة 2",video:"https://drive.google.com/file/d/ID2/preview"},
+{ep:"الحلقة 3",video:"https://drive.google.com/file/d/ID3/preview"}
+]}
 ];
 
-const grid = document.getElementById('grid');
-let currentFilter = 'all';
+const grid=document.getElementById('grid');
+let currentFilter='all';
 
-function render(list) {
-  grid.innerHTML = '';
-  list.forEach(function (item) {
-    const realIndex = items.indexOf(item);
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML =
-      '<img src="' + item.img + '">' +
-      '<div class="info">' +
-        '<h3>' + item.title + '</h3>' +
-        '<span>' + item.year + ' - ' + (item.type === 'movie' ? 'فيلم' : 'مسلسل') + '</span>' +
-      '</div>';
-    card.onclick = function () { openModal(realIndex); };
-    grid.appendChild(card);
-  });
+function render(list){
+grid.innerHTML='';
+list.forEach(function(item){
+const realIndex=items.indexOf(item);
+const card=document.createElement('div');
+card.className='card';
+card.innerHTML='<img src="'+item.img+'"><div class="info"><h3>'+item.title+'</h3><span>'+item.year+' - '+(item.type==='movie'?'فيلم':'مسلسل')+'</span></div>';
+card.onclick=function(){openModal(realIndex)};
+grid.appendChild(card);
+});
 }
 
-function applyFilters() {
-  const search = document.getElementById('search').value.toLowerCase();
-  let list = items.filter(function (i) { return currentFilter === 'all' || i.type === currentFilter; });
-  list = list.filter(function (i) { return i.title.toLowerCase().includes(search); });
-  render(list);
+function applyFilters(){
+const search=document.getElementById('search').value.toLowerCase();
+let list=items.filter(function(i){return currentFilter==='all'||i.type===currentFilter});
+list=list.filter(function(i){return i.title.toLowerCase().includes(search)});
+render(list);
 }
 
-document.querySelectorAll('.filters button[data-filter]').forEach(function (btn) {
-  btn.onclick = function () {
-    document.querySelectorAll('.filters button[data-filter]').forEach(function (b) { b.classList.remove('active'); });
-    btn.classList.add('active');
-    currentFilter = btn.dataset.filter;
-    applyFilters();
-  };
+document.querySelectorAll('.filters button[data-filter]').forEach(function(btn){
+btn.onclick=function(){
+document.querySelectorAll('.filters button[data-filter]').forEach(function(b){b.classList.remove('active')});
+btn.classList.add('active');
+currentFilter=btn.dataset.filter;
+applyFilters();
+};
 });
 
-document.getElementById('search').addEventListener('input', applyFilters);
+document.getElementById('search').addEventListener('input',applyFilters);
 
-function openModal(index) {
-  const item = items[index];
-  const playerDiv = document.getElementById('video-player');
+function openModal(index){
+const item=items[index];
+const playerDiv=document.getElementById('video-player');
+document.getElementById('modal-title').innerText=item.title;
+document.getElementById('modal-year').innerText=item.year+' - '+(item.type==='movie'?'فيلم':'مسلسل');
+document.getElementById('modal-desc').innerText=item.desc;
 
-  document.getElementById('modal-title').innerText = item.title;
-  document.getElementById('modal-year').innerText = item.year + ' - ' + (item.type === 'movie' ? 'فيلم' : 'مسلسل');
-  document.getElementById('modal-desc').innerText = item.desc;
-
-  if (item.type === 'movie' && item.video) {
-    playerDiv.innerHTML = '<iframe src="' + item.video + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-  } else if (item.type === 'series' && item.episodes) {
-    let epButtons = '';
-    item.episodes.forEach(function (e, i) {
-      epButtons += '<button class="ep-btn' + (i === 0 ? ' active' : '') + '" onclick="playEpisode(' + index + ',' + i + ')">' + e.ep + '</button>';
-    });
-    playerDiv.innerHTML =
-      '<iframe src="' + item.episodes[0].video + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>' +
-      '<div style="padding:10px 20px 0;">' + epButtons + '</div>';
-  } else {
-    playerDiv.innerHTML = '';
-  }
-
-  document.getElementById('modal').classList.add('show');
+if(item.type==='movie'&&item.video){
+playerDiv.innerHTML='<iframe src="'+item.video+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+}else if(item.type==='series'&&item.episodes){
+let epButtons='';
+item.episodes.forEach(function(e,i){
+epButtons+='<button class="ep-btn'+(i===0?' active':'')+'" onclick="playEpisode('+index+','+i+')">'+e.ep+'</button>';
+});
+playerDiv.innerHTML='<iframe src="'+item.episodes[0].video+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><div style="padding:10px 20px 0;">'+epButtons+'</div>';
+}else{
+playerDiv.innerHTML='';
+}
+document.getElementById('modal').classList.add('show');
 }
 
-function playEpisode(itemIndex, epIndex) {
-  const item = items[itemIndex];
-  const ep = item.episodes[epIndex];
-  const playerDiv = document.getElementById('video-player');
-  const iframe = playerDiv.querySelector('iframe');
-  iframe.src = ep.video;
-
-  playerDiv.querySelectorAll('.ep-btn').forEach(function (btn, i) {
-    btn.classList.toggle('active', i === epIndex);
-  });
+function playEpisode(itemIndex,epIndex){
+const item=items[itemIndex];
+const ep=item.episodes[epIndex];
+const playerDiv=document.getElementById('video-player');
+const iframe=playerDiv.querySelector('iframe');
+iframe.src=ep.video;
+playerDiv.querySelectorAll('.ep-btn').forEach(function(btn,i){
+btn.classList.toggle('active',i===epIndex);
+});
 }
 
-function closeModal() {
-  document.getElementById('modal').classList.remove('show');
-  document.getElementById('video-player').innerHTML = '';
+function closeModal(){
+document.getElementById('modal').classList.remove('show');
+document.getElementById('video-player').innerHTML='';
 }
 
-function goFullscreen() {
-  const wrapper = document.getElementById('video-wrapper');
-  if (wrapper.requestFullscreen) {
-    wrapper.requestFullscreen();
-  } else if (wrapper.webkitRequestFullscreen) {
-    wrapper.webkitRequestFullscreen();
-  } else if (wrapper.msRequestFullscreen) {
-    wrapper.msRequestFullscreen();
-  }
+function goFullscreen(){
+const wrapper=document.getElementById('video-wrapper');
+if(wrapper.requestFullscreen){wrapper.requestFullscreen();}
+else if(wrapper.webkitRequestFullscreen){wrapper.webkitRequestFullscreen();}
+else if(wrapper.msRequestFullscreen){wrapper.msRequestFullscreen();}
 }
 
-const themeToggle = document.getElementById('themeToggle');
-if (localStorage
+const themeToggle=document.getElementById('themeToggle');
+function applyTheme(theme){
+if(theme==='light'){
+document.body.classList.add('light');
+themeToggle.innerText='داكن';
+}else{
+document.body.classList.remove('light');
+themeToggle.innerText='فاتح';
+}
+localStorage.setItem('freeplus-theme',theme);
+}
+
+const savedTheme=localStorage.getItem('freeplus-theme')||'dark';
+applyTheme(savedTheme);
+
+themeToggle.onclick=function(){
+const newTheme=document.body.classList.contains('light')?'dark':'light';
+applyTheme(newTheme);
+};
+
+render(items);
+</script>
+</body>
+</html>
