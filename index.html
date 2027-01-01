@@ -142,7 +142,6 @@
 </div>
 
 <script>
-// Add your movies and series below only, no need to edit anything else
 const items = [
   {
     title: "Superman 2025",
@@ -165,14 +164,13 @@ const items = [
     ]
   }
 ];
-// Do not edit below this line
 
 const grid = document.getElementById('grid');
 let currentFilter = 'all';
 
 function render(list) {
   grid.innerHTML = '';
-  list.forEach((item) => {
+  list.forEach(function (item) {
     const realIndex = items.indexOf(item);
     const card = document.createElement('div');
     card.className = 'card';
@@ -246,3 +244,17 @@ function closeModal() {
   document.getElementById('modal').classList.remove('show');
   document.getElementById('video-player').innerHTML = '';
 }
+
+function goFullscreen() {
+  const wrapper = document.getElementById('video-wrapper');
+  if (wrapper.requestFullscreen) {
+    wrapper.requestFullscreen();
+  } else if (wrapper.webkitRequestFullscreen) {
+    wrapper.webkitRequestFullscreen();
+  } else if (wrapper.msRequestFullscreen) {
+    wrapper.msRequestFullscreen();
+  }
+}
+
+const themeToggle = document.getElementById('themeToggle');
+if (localStorage
