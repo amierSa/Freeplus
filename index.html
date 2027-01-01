@@ -129,8 +129,7 @@ const items = [
     year: "2025",
     img: "https://via.placeholder.com/300x450?text=Poster",
     desc: "يحاول كلارك كينت الموازنة بين عمله كصحفي وبطل خارق الى ان يظهر تهديد مالوف",
-    video: "https://player.vimeo.com/video/1259040204"
-    // أو فيميو: "https://player.vimeo.com/video/ضع_الرقم_هنا"
+    video: "https://player.vimeo.com/video/1259040204?title=0&byline=0&portrait=0&dnt=1"
   },
   {
     title: "اسم المسلسل 1",
@@ -196,14 +195,14 @@ function openModal(index) {
   document.getElementById('modal-desc').innerText = item.desc;
 
   if (item.type === 'movie' && item.video) {
-    playerDiv.innerHTML = `<iframe src="${item.video}" allow="autoplay" allowfullscreen></iframe>`;
+    playerDiv.innerHTML = `<iframe src="${item.video}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   }
   else if (item.type === 'series' && item.episodes) {
     let epButtons = item.episodes.map((e, i) =>
       `<button class="ep-btn ${i === 0 ? 'active' : ''}" onclick="playEpisode(${index}, ${i})">${e.ep}</button>`
     ).join('');
     playerDiv.innerHTML = `
-      <iframe src="${item.episodes[0].video}" allow="autoplay" allowfullscreen></iframe>
+      <iframe src="${item.episodes[0].video}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       <div style="padding:10px 20px 0;">${epButtons}</div>`;
   }
   else {
