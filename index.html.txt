@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبتي | أفلام ومسلسلات</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif; }
+  body { background:#0f0f0f; color:#fff; }
+  header { padding:20px 5%; display:flex; justify-content:space-between; align-items:center; background:#141414; position:sticky; top:0; z-index:10; flex-wrap:wrap; gap:10px; }
+  header h1 { color:#e50914; font-size:24px; }
+  .filters { display:flex; gap:10px; flex-wrap:wrap; }
+  .filters button, #search {
+    padding:8px 16px; border-radius:20px; border:none; cursor:pointer;
+    background:#2a2a2a; color:#fff; font-size:14px;
+  }
+  .filters button.active { background:#e50914; }
+  #search { width:200px; }
+  .grid {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr));
+    gap:16px; padding:30px 5%;
+  }
+  .card {
+    background:#1c1c1c; border-radius:10px; overflow:hidden; cursor:pointer;
+    transition:transform .2s;
+  }
+  .card:hover { transform:scale(1.05); }
+  .card img { width:100%; height:230px; object-fit:cover; display:block; }
+  .card .info { padding:10px; }
+  .card h3 { font-size:14px; margin-bottom:4px; }
+  .card span { font-size:12px; color:#aaa; }
+  .modal {
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,.9);
+    align-items:center; justify-content:center; z-index:100; padding:20px;
+  }
+  .modal.show { display:flex; }
+  .modal-content {
+    background:#181818; max-width:600px; width:100%; border-radius:10px;
+    overflow:hidden; position:relative; max-height:90vh; overflow-y:auto;
+  }
+  .modal-body { padding:20px; }
+  .modal-body h2 { margin-bottom:8px; color:#e50914; }
+  .modal-body p { color:#ccc; line-height:1.6; margin-top:10px; }
+  .close-btn {
+    position:absolute; top:10px; left:10px; background:#e50914; color:#fff;
+    border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:16px; z-index:2;
+  }
+  .ep-btn {
+    margin:4px; padding:8px 14px; background:#2a2a2a; color:#fff;
+    border:none; border-radius:6px; cursor:pointer; font-size:13px;
+  }
+  .ep-btn.active { background:#e50914; }
+  #video-player iframe { width:100%; height:280px; border:none; border-radius:8px; display:block; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>مكتبتي 🎬</h1>
+  <div class="filters">
+    <input type="text" id="search" placeholder="ابحث...">
+    <button class="active" data-filter="all">الكل</button>
+    <button data-filter="movie">أفلام</button>
+    <button data-filter="series">مسلسلات</button>
+  </div>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <div id="video-player"></div>
+    <div class="modal-body">
+      <h2 id="modal-title"></h2>
+      <span id="modal-year"></span>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================================================
+// ✏️ ضيف أفلامك ومسلسلاتك هنا فقط، ما تحتاج تعدل أي شيء ثاني
+// ===================================================
+const items = [
+  {
+    title: "اسم الفيلم 1",
+    type: "movie",
+    year: "2024",
+    img: "https://via.placeholder.com/300x450?text=Poster",
+    desc: "وصف مختصر عن الفيلم هنا.",
+    video: "https://drive.google.com/file/d/ضع_الـ_ID_هنا/preview"
+    // أو فيميو: "https://player.vimeo.com/video/ضع_الرقم_هنا"
+  },
+  {
+    title: "اسم المسلسل 1",
+    type: "series",
+    year: "2023",
+    img: "https://via.placeholder.com/300x450?text=Poster",
+    desc: "وصف مختصر عن المسلسل هنا.",
+    episodes: [
+      { ep: "الحلقة 1", video: "https://drive.google.com/file/d/ID1/preview" },
+      { ep: "الحلقة 2", video: "https://drive.google.com/file/d/ID2/preview" },
+      { ep: "الحلقة 3", video: "https://drive.google.com/file/d/ID3/preview" }
+    ]
+  }
+];
+// ===================================================
+// لا تعدل أي شيء تحت هذا السطر
+// ===================================================
+
+const grid = document.getElementById('grid');
+let currentFilter = 'all';
+
+function render(list) {
+  grid.innerHTML = '';
+  list.forEach((item) => {
+    const realIndex = items.indexOf(item);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${item.img}">
+      <div class="info">
+        <h3>${item.title}</h3>
+        <span>${item.year} • ${item.type === 'movie' ? 'فيلم' : 'مسلسل'}</span>
+      </div>`;
+    card.onclick = () => openModal(realIndex);
+    grid.appendChild(card);
+  });
+}
+
+function applyFilters() {
+  const search = document.getElementById('search').value.toLowerCase();
+  let list = items.filter(i => currentFilter === 'all' || i.type === currentFilter);
+  list = list.filter(i => i.title.toLowerCase().includes(search));
+  render(list);
+}
+
+document.querySelectorAll('.filters button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    applyFilters();
+  };
+});
+
+document.getElementById('search').addEventListener('input', applyFilters);
+
+function openModal(index) {
+  const item = items[index];
+  const playerDiv = document.getElementById('video-player');
+
+  document.getElementById('modal-title').innerText = item.title;
+  document.getElementById('modal-year').innerText = item.year + ' • ' + (item.type === 'movie' ? 'فيلم' : 'مسلسل');
+  document.getElementById('modal-desc').innerText = item.desc;
+
+  if (item.type === 'movie' && item.video) {
+    playerDiv.innerHTML = `<iframe src="${item.video}" allow="autoplay" allowfullscreen></iframe>`;
+  }
+  else if (item.type === 'series' && item.episodes) {
+    let epButtons = item.episodes.map((e, i) =>
+      `<button class="ep-btn ${i === 0 ? 'active' : ''}" onclick="playEpisode(${index}, ${i})">${e.ep}</button>`
+    ).join('');
+    playerDiv.innerHTML = `
+      <iframe src="${item.episodes[0].video}" allow="autoplay" allowfullscreen></iframe>
+      <div style="padding:10px 20px 0;">${epButtons}</div>`;
+  }
+  else {
+    playerDiv.innerHTML = '';
+  }
+
+  document.getElementById('modal').classList.add('show');
+}
+
+function playEpisode(itemIndex, epIndex) {
+  const item = items[itemIndex];
+  const ep = item.episodes[epIndex];
+  const playerDiv = document.getElementById('video-player');
+  const iframe = playerDiv.querySelector('iframe');
+  iframe.src = ep.video;
+
+  playerDiv.querySelectorAll('.ep-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === epIndex);
+  });
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  document.getElementById('video-player').innerHTML = '';
+}
+
+render(items);
+</script>
+
+</body>
+</html>
